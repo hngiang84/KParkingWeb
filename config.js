@@ -15,7 +15,7 @@ window.KPARKING_CONFIG = {
   /* 2. LƯU VÀO GOOGLE SHEETS (qua Google Apps Script) */
   sheets: {
     enabled: true,                          // true = bật, false = tắt lưu Google Sheets
-    webAppUrl: ''                           // dán link Web App (dạng https://script.google.com/macros/s/.../exec)
+      webAppUrl: 'https://script.google.com/macros/s/AKfycbxTOiLRi7V50JlxP1dAp2OK8tyhUZKwJr6dsrYJNf8xlh3ariE58wEEyEy6byOIKphW/exec'                           // dán link Web App (dạng https://script.google.com/macros/s/.../exec)
   },
 
   /* 3. THÔNG BÁO HIỂN THỊ CHO KHÁCH */
