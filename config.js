@@ -6,7 +6,7 @@ window.KPARKING_CONFIG = {
 
   /* 1. LINK GOOGLE APPS SCRIPT (bắt buộc nếu dùng Google Sheets hoặc gửi email bằng Gmail)
         Dán link dạng https://script.google.com/macros/s/.../exec  (xem hướng dẫn trong google-apps-script.gs) */
-    webAppUrl: 'https://script.google.com/macros/s/AKfycbxTOiLRi7V50JlxP1dAp2OK8tyhUZKwJr6dsrYJNf8xlh3ariE58wEEyEy6byOIKphW/exec',
+    webAppUrl: 'https://script.google.com/macros/s/AKfycbwXp-HXJMyduGqW0pCo9TNrr9ZIYSXoGyOTnyHt4e3uRRrm36rOlKdv_zH_sTzNUopF/exec',
 
   /* 2. LƯU KHÁCH VÀO GOOGLE SHEETS */
   sheets: {
