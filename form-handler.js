@@ -69,10 +69,10 @@
   // --- Ghi vào Google Sheets qua Apps Script ---
   // Dùng no-cors nên trình duyệt không đọc được phản hồi; chỉ lỗi mạng mới báo thất bại.
   const sendSheet = async (d) => {
-    await fetch(CFG.sheets.webAppUrl, {
+    await fetch(CFG.webAppUrl, {
       method: 'POST',
       mode: 'no-cors',
-      body: new URLSearchParams({ ...d, _honey: '' })
+      body: new URLSearchParams({ ...d, subject: (CFG.email && CFG.email.subject) || '', _honey: '' })
     });
   };
 
@@ -84,10 +84,13 @@
 
     const d = collect();
     const tasks = [];
-    if (CFG.email && CFG.email.enabled && (CFG.email.recipient || CFG.email.alias)) tasks.push(['Email', sendEmail(d)]);
-    if (CFG.sheets && CFG.sheets.enabled) {
-      if (CFG.sheets.webAppUrl) tasks.push(['Google Sheets', sendSheet(d)]);
-      else console.warn('Google Sheets đang bật nhưng chưa có webAppUrl trong config.js');
+    const E = CFG.email || {}, S = CFG.sheets || {};
+    // 1) FormSubmit (chỉ khi chọn provider = 'formsubmit')
+    if (E.provider === 'formsubmit' && (E.recipient || E.alias)) tasks.push(['FormSubmit', sendEmail(d)]);
+    // 2) Apps Script: ghi Google Sheets và/hoặc gửi email bằng Gmail của bạn
+    if (S.enabled || E.provider === 'appsscript') {
+      if (CFG.webAppUrl) tasks.push(['Apps Script', sendSheet(d)]);
+      else console.warn('Chưa có webAppUrl trong config.js nên chưa ghi Sheets / gửi email qua Apps Script');
     }
     if (!tasks.length) { err.textContent = M.notConfigured || 'Chưa cấu hình nơi nhận.'; return; }
 
